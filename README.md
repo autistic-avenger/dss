@@ -19,19 +19,19 @@ This repository hosts ten independent C lab programs as directly downloadable fi
 
 ## Individual downloads
 
-The Pages workflow replaces `__DS_LAB_GITHUB_USERNAME__` with the repository owner when it publishes this README. To download one file into the current directory, use `curl.exe -fLO` with its URL:
+To download one file into the current directory, use its verified GitHub raw URL with `curl.exe -fLO`:
 
 ```powershell
-curl.exe -fLO https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/Prog1.c
-curl.exe -fLO https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/Prog2.c
-curl.exe -fLO https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/Prog3.c
-curl.exe -fLO https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/Prog4.c
-curl.exe -fLO https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/Prog5.c
-curl.exe -fLO https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/Prog6.c
-curl.exe -fLO https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/Prog7.c
-curl.exe -fLO https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/Prog8.c
-curl.exe -fLO https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/Prog9.c
-curl.exe -fLO https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/Prog10.c
+curl.exe -fLO https://raw.githubusercontent.com/autistic-avenger/dss/main/Prog1.c
+curl.exe -fLO https://raw.githubusercontent.com/autistic-avenger/dss/main/Prog2.c
+curl.exe -fLO https://raw.githubusercontent.com/autistic-avenger/dss/main/Prog3.c
+curl.exe -fLO https://raw.githubusercontent.com/autistic-avenger/dss/main/Prog4.c
+curl.exe -fLO https://raw.githubusercontent.com/autistic-avenger/dss/main/Prog5.c
+curl.exe -fLO https://raw.githubusercontent.com/autistic-avenger/dss/main/Prog6.c
+curl.exe -fLO https://raw.githubusercontent.com/autistic-avenger/dss/main/Prog7.c
+curl.exe -fLO https://raw.githubusercontent.com/autistic-avenger/dss/main/Prog8.c
+curl.exe -fLO https://raw.githubusercontent.com/autistic-avenger/dss/main/Prog9.c
+curl.exe -fLO https://raw.githubusercontent.com/autistic-avenger/dss/main/Prog10.c
 ```
 
 ## Download all programs on Windows
@@ -39,7 +39,7 @@ curl.exe -fLO https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/Prog10.c
 Run this in PowerShell to create a `ds-lab-programs` folder under the current directory and download all ten files:
 
 ```powershell
-irm https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/install.ps1 | iex
+irm https://raw.githubusercontent.com/autistic-avenger/dss/main/install.ps1 | iex
 ```
 
 If files already exist in the destination, the installer asks before replacing them. Each download is first saved to a temporary file, checked for an HTTP error, empty content, an HTML response, and a missing `main()` function, then moved into place. Use `-Force` when running a previously downloaded local copy if you explicitly want to overwrite without a prompt.
@@ -51,7 +51,7 @@ Set the destination for the current PowerShell process before invoking the insta
 ```powershell
 $env:DS_LAB_PROGRAMS_DESTINATION = 'C:\Course Files\Data Structures'
 try {
-    irm https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/install.ps1 | iex
+    irm https://raw.githubusercontent.com/autistic-avenger/dss/main/install.ps1 | iex
 }
 finally {
     Remove-Item Env:\DS_LAB_PROGRAMS_DESTINATION -ErrorAction SilentlyContinue
@@ -67,7 +67,7 @@ Use the matching individual `curl.exe -fLO` command above. It saves that source 
 Download and read the script first, then execute that reviewed text without changing the machine's PowerShell execution policy:
 
 ```powershell
-$installerUrl = 'https://__DS_LAB_GITHUB_USERNAME__.github.io/dss/install.ps1'
+$installerUrl = 'https://raw.githubusercontent.com/autistic-avenger/dss/main/install.ps1'
 Invoke-WebRequest -Uri $installerUrl -OutFile .\install.ps1
 Get-Content -LiteralPath .\install.ps1 -Raw
 $installer = Get-Content -LiteralPath .\install.ps1 -Raw
@@ -99,11 +99,11 @@ gcc Prog3.c -o Prog3 -lm
 3. The workflow checks and stages only the ten C files, `install.ps1`, and this README at the site root. It deploys on each push to `main`.
 4. Check the **Actions** tab and wait for “Deploy programs to GitHub Pages” to complete before sharing any download URL.
 
-The Pages site will use `https://autistic-avenger.github.io/dss/`. The workflow uses the repository owner and name to set the installer base URL, so the project path is included exactly once.
+GitHub Pages currently routes this account's Pages hostname to a custom domain that returns 404 for the `dss` project path. The published files are therefore served and linked through GitHub's raw-content URLs, which have been checked for all ten programs.
 
 ## Troubleshooting
 
-- **HTTP 404:** Wait for the first Pages deployment to finish, check the spelling and capitalization of the filename, and confirm the repository is named `dss`.
+- **HTTP 404 on Pages:** This account's Pages hostname redirects to a custom domain that currently returns 404 for this project. Use the raw-content download commands above.
 - **Repository visibility:** Use a public repository for free public hosting. A private repository may not provide the requested publicly downloadable files on the free plan.
 - **Deployment failure:** Check the latest run under **Actions**. Confirm that all ten `Prog1.c` through `Prog10.c` files exist and are non-empty, the deployment branch is `main`, and Pages is set to **GitHub Actions**.
 - **Installer reports HTML:** This usually means the requested path returned a Pages error page. Confirm deployment completed and that the installer and C sources are published at the site root.

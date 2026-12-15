@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$BaseUrl = '__DS_LAB_PAGES_BASE_URL__',
+    [string]$BaseUrl = 'https://raw.githubusercontent.com/autistic-avenger/dss/main',
     [string]$Destination = $(
         if ([string]::IsNullOrWhiteSpace($env:DS_LAB_PROGRAMS_DESTINATION)) {
             Join-Path -Path (Get-Location).Path -ChildPath 'ds-lab-programs'
@@ -38,11 +38,6 @@ function Write-DownloadSummary {
 }
 
 try {
-    $unconfiguredBaseUrl = '__DS_LAB_' + 'PAGES_BASE_URL__'
-    if ($BaseUrl -eq $unconfiguredBaseUrl) {
-        throw 'The Pages base URL was not configured in the published installer.'
-    }
-
     $baseUri = [Uri]($BaseUrl.TrimEnd('/') + '/')
     $isLocalHttpTest = $baseUri.Scheme -eq 'http' -and $baseUri.IsLoopback
     if ($baseUri.Scheme -ne 'https' -and -not $isLocalHttpTest) {
