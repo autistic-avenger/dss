@@ -1,0 +1,76 @@
+name: Deploy programs to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Prepare the Pages site root
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $owner = $env:GITHUB_REPOSITORY_OWNER
+          $repositoryParts = $env:GITHUB_REPOSITORY.Split('/')
+          $repositoryName = $repositoryParts[1]
+          if ($repositoryName -ne 'dss') {
+            throw "Expected repository name 'dss'; got '$repositoryName'."
+          }
+          $baseUrl = "https://$owner.github.io/$repositoryName"
+          $sitePath = Join-Path $env:GITHUB_WORKSPACE '_site'
+          New-Item -ItemType Directory -Path $sitePath -Force | Out-Null
+
+          $programNames = 1..10 | ForEach-Object { "Prog$_.c" }
+          foreach ($name in $programNames) {
+            if (-not (Test-Path -LiteralPath $name -PathType Leaf)) {
+              throw "Required source file is missing: $name"
+            }
+            if ((Get-Item -LiteralPath $name).Length -eq 0) {
+              throw "Required source file is empty: $name"
+            }
+            Copy-Item -LiteralPath $name -Destination (Join-Path $sitePath $name)
+          }
+
+          $readme = Get-Content -LiteralPath 'README.md' -Raw
+          $readme = $readme.Replace('__DS_LAB_GITHUB_USERNAME__', $owner)
+          [IO.File]::WriteAllText((Join-Path $sitePath 'README.md'), $readme, [Text.UTF8Encoding]::new($false))
+
+          $installer = [IO.File]::ReadAllText((Join-Path $env:GITHUB_WORKSPACE 'install.ps1'))
+          $marker = '__DS_LAB_PAGES_BASE_URL__'
+          if (-not $installer.Contains($marker)) {
+            throw 'The installer URL marker was not found.'
+          }
+          $installer = $installer.Replace($marker, $baseUrl)
+          [IO.File]::WriteAllText((Join-Path $sitePath 'install.ps1'), $installer, [Text.UTF8Encoding]::new($false))
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,7 @@
+/_site/
+/ds-lab-programs/
+*.exe
+*.o
+*.obj
+Thumbs.db
+.DS_Store
