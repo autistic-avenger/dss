@@ -4,8 +4,8 @@ This repository contains the six C programs from the Operating Systems Laborator
 
 ## Programs
 
-1. `Exp1_FileHandling.c` — file handling with Linux system calls and the C standard library
-2. `Exp2_Concurrency.c` — process level versus thread level concurrency and a shared counter race
+1. `exp1.c` — file handling with Linux system calls and the C standard library
+2. `exp2.c` — process level versus thread level concurrency and a shared counter race
 3. `Exp3_CPuaffinity.c` — restrict process execution to CPU 0 and CPU 1
 4. `Exp4_KernelModule.c` — Linux kernel module that exposes jiffies through `/proc/hello_kernel`
 5. `Exp5_BankersAlgorithm.c` — deadlock avoidance using the Banker's Algorithm
@@ -26,8 +26,8 @@ Extract the ZIP to get all six programs and this README. The archive tracks the 
 Run the user space programs on Linux with GCC:
 
 ```bash
-gcc Exp1_FileHandling.c -o Exp1_FileHandling
-gcc Exp2_Concurrency.c -o Exp2_Concurrency -pthread
+gcc exp1.c -o exp1
+gcc exp2.c -o exp2 -pthread
 gcc Exp3_CPuaffinity.c -o Exp3_CPuaffinity
 gcc Exp5_BankersAlgorithm.c -o Exp5_BankersAlgorithm
 gcc Exp6_FixedPartitioning.c -o Exp6_FixedPartitioning

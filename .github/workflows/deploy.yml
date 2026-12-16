@@ -32,8 +32,8 @@ jobs:
           New-Item -ItemType Directory -Path $sitePath -Force | Out-Null
 
           $programNames = @(
-            'Exp1_FileHandling.c',
-            'Exp2_Concurrency.c',
+            'exp1.c',
+            'exp2.c',
             'Exp3_CPuaffinity.c',
             'Exp4_KernelModule.c',
             'Exp5_BankersAlgorithm.c',
