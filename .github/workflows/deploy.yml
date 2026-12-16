@@ -34,10 +34,10 @@ jobs:
           $programNames = @(
             'exp1.c',
             'exp2.c',
-            'Exp3_CPuaffinity.c',
-            'Exp4_KernelModule.c',
-            'Exp5_BankersAlgorithm.c',
-            'Exp6_FixedPartitioning.c'
+            'exp3.c',
+            'exp4.c',
+            'exp5.c',
+            'exp6.c'
           )
           foreach ($name in $programNames) {
             if (-not (Test-Path -LiteralPath $name -PathType Leaf)) {

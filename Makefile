@@ -1,1 +1,1 @@
-obj-m += Exp4_KernelModule.o
+obj-m += exp4.o

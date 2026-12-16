@@ -6,10 +6,10 @@ This repository contains the six C programs from the Operating Systems Laborator
 
 1. `exp1.c` — file handling with Linux system calls and the C standard library
 2. `exp2.c` — process level versus thread level concurrency and a shared counter race
-3. `Exp3_CPuaffinity.c` — restrict process execution to CPU 0 and CPU 1
-4. `Exp4_KernelModule.c` — Linux kernel module that exposes jiffies through `/proc/hello_kernel`
-5. `Exp5_BankersAlgorithm.c` — deadlock avoidance using the Banker's Algorithm
-6. `Exp6_FixedPartitioning.c` — memory management with fixed partitioning
+3. `exp3.c` — restrict process execution to CPU 0 and CPU 1
+4. `exp4.c` — Linux kernel module that exposes jiffies through `/proc/hello_kernel`
+5. `exp5.c` — deadlock avoidance using the Banker's Algorithm
+6. `exp6.c` — memory management with fixed partitioning
 
 ## Download all files with one curl command
 
@@ -28,24 +28,24 @@ Run the user space programs on Linux with GCC:
 ```bash
 gcc exp1.c -o exp1
 gcc exp2.c -o exp2 -pthread
-gcc Exp3_CPuaffinity.c -o Exp3_CPuaffinity
-gcc Exp5_BankersAlgorithm.c -o Exp5_BankersAlgorithm
-gcc Exp6_FixedPartitioning.c -o Exp6_FixedPartitioning
+gcc exp3.c -o exp3
+gcc exp5.c -o exp5
+gcc exp6.c -o exp6
 ```
 
 Experiment 3 needs CPU 0 and CPU 1 to be available to the process. Experiment 4 builds against the headers for the running Linux kernel and requires root privileges to load:
 
 ```bash
 make -C /lib/modules/$(uname -r)/build M="$PWD" modules
-sudo insmod Exp4_KernelModule.ko
+sudo insmod exp4.ko
 cat /proc/hello_kernel
-sudo rmmod Exp4_KernelModule
+sudo rmmod exp4
 ```
 
 Use this Makefile when building Experiment 4:
 
 ```make
-obj-m += Exp4_KernelModule.o
+obj-m += exp4.o
 ```
 
 The threaded counter intentionally has a data race to demonstrate lost updates. Its final value is not guaranteed.
