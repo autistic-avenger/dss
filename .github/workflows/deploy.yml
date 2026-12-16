@@ -31,7 +31,14 @@ jobs:
           $sitePath = Join-Path $env:GITHUB_WORKSPACE '_site'
           New-Item -ItemType Directory -Path $sitePath -Force | Out-Null
 
-          $programNames = 1..10 | ForEach-Object { "Prog$_.c" }
+          $programNames = @(
+            'Exp1_FileHandling.c',
+            'Exp2_Concurrency.c',
+            'Exp3_CPuaffinity.c',
+            'Exp4_KernelModule.c',
+            'Exp5_BankersAlgorithm.c',
+            'Exp6_FixedPartitioning.c'
+          )
           foreach ($name in $programNames) {
             if (-not (Test-Path -LiteralPath $name -PathType Leaf)) {
               throw "Required source file is missing: $name"
