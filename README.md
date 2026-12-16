@@ -42,10 +42,11 @@ cat /proc/hello_kernel
 sudo rmmod exp4
 ```
 
-Use this Makefile when building Experiment 4:
+Build or clean Experiment 4 with the Makefile:
 
 ```make
-obj-m += exp4.o
+make
+make clean
 ```
 
 The threaded counter intentionally has a data race to demonstrate lost updates. Its final value is not guaranteed.
